@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Click Negócios)
+
+- Public pages read data through server functions in `src/lib/public.functions.ts` using the publishable client (`src/lib/public-client.ts`); RLS only exposes approved businesses. Why: SSR-safe, no secrets in loaders.
+- Sponsored ordering lives only in `src/lib/ranking.ts` (plan priority counts only while `plan_expires_at` is in the future; text match beats sponsorship). Why: one place for the commercial rule, covered by `src/test/ranking.test.ts`.
+- Business commercial fields (status, plan, counters, owner) are protected by the `protect_business_fields` DB trigger; never rely on the UI to enforce them.
+- Signed-in pages live under `src/routes/_authenticated/`; admin access is checked with `has_role` in the route and enforced by RLS.
+- Uploaded media go to the private `business-media` bucket (public buckets are blocked in this workspace); store long-lived signed URLs.
+- Logo artwork comes from the user's file as a CDN asset (`src/assets/click-negocios-logo-horizontal.png.asset.json`); favicon is `public/favicon.png`.
