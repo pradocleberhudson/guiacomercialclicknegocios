@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getFilters } from "@/lib/public.functions";
 import { CityCard } from "@/components/site/Cards";
 import { PageHero } from "@/components/site/Section";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/cidades")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Cidades atendidas — Click Negócios" },
@@ -12,7 +14,9 @@ export const Route = createFileRoute("/cidades")({
       { property: "og:description", content: "Escolha sua cidade e encontre empresas, serviços e turismo locais." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/cidades"),
     ],
+    links: [canonicalLink("/cidades")],
   }),
   loader: () => getFilters(),
   component: CitiesPage,

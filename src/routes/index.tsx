@@ -6,9 +6,56 @@ import { SearchBar } from "@/components/site/SearchBar";
 import { BannerSlot, CategoryCard, CityCard, PromotionCard } from "@/components/site/Cards";
 import { BusinessGrid } from "@/components/site/BusinessCard";
 import { EmptyState, SectionHeader } from "@/components/site/Section";
+import { SITE_URL, absoluteUrl, canonicalLink, ogUrl } from "@/lib/seo";
+import { facebookUrl, instagramUrl } from "@/lib/format";
+import logoAsset from "@/assets/click-negocios-logo-horizontal.png.asset.json";
+
+type PortalContact = { contact_whatsapp: string | null; contact_email: string | null; instagram: string | null; facebook: string | null };
+
+/** Organization + WebSite structured data; sameAs lists only the profiles saved in the portal settings. */
+function siteJsonLd(portal: PortalContact | null) {
+  const sameAs = [instagramUrl(portal?.instagram ?? null), facebookUrl(portal?.facebook ?? null)].filter(Boolean);
+  const phone = (portal?.contact_whatsapp ?? "").replace(/\D/g, "");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Click Negócios",
+        url: absoluteUrl("/"),
+        logo: absoluteUrl(logoAsset.url),
+        slogan: "Sua cidade. Seus negócios. Suas oportunidades.",
+        description: "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela e Monte Alegre do Sul (SP).",
+        areaServed: ["Pinhalzinho", "Tuiuti", "Pedra Bela", "Monte Alegre do Sul"].map((name) => ({ "@type": "City", name })),
+        ...(phone || portal?.contact_email
+          ? {
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "customer service",
+                availableLanguage: "Portuguese",
+                ...(phone ? { telephone: `+55${phone}` } : {}),
+                ...(portal?.contact_email ? { email: portal.contact_email } : {}),
+              },
+            }
+          : {}),
+        ...(sameAs.length ? { sameAs } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Click Negócios",
+        url: absoluteUrl("/"),
+        inLanguage: "pt-BR",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+}
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  staticData: { sitemap: true },
+  head: ({ loaderData }) => ({
     meta: [
       { title: "Click Negócios — Empresas e serviços perto de você" },
       {
@@ -23,7 +70,10 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/"),
     ],
+    links: [canonicalLink("/")],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteJsonLd(loaderData?.portal ?? null)) }],
   }),
   loader: () => getHomeData(),
   component: HomePage,
@@ -43,7 +93,9 @@ function HomePage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-primary">
         <img
-          src="/images/hero-cidade.jpg"
+          src="/images/hero-cidade.webp"
+          width={1536}
+          height={1024}
           alt="Rua comercial de uma cidade do interior paulista com lojas e montanhas ao fundo"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           fetchPriority="high"

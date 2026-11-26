@@ -37,3 +37,4 @@ use the editor.
 - Signed-in pages live under `src/routes/_authenticated/`; admin access is checked with `has_role` in the route and enforced by RLS.
 - Uploaded media go to the private `business-media` bucket (public buckets are blocked in this workspace); store long-lived signed URLs.
 - Logo artwork comes from the user's file as a CDN asset (`src/assets/click-negocios-logo-horizontal.png.asset.json`); favicon is `public/favicon.png`.
+- Canonical/og:url come from `src/lib/seo.ts` (single public origin); every route declares `staticData.sitemap` and `/sitemap.xml` is built from the router plus live cities, categories and non-example approved businesses. Why: no hand-kept URL lists.

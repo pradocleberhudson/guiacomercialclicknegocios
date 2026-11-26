@@ -15,8 +15,10 @@ import { fieldClass } from "@/components/site/SearchBar";
 import { DEFAULT_WHATSAPP, usePortalSettings } from "@/components/site/Footer";
 import { PageHero } from "@/components/site/Section";
 import { cn } from "@/lib/utils";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/anuncie")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Cadastre sua empresa grátis — Click Negócios" },
@@ -25,7 +27,9 @@ export const Route = createFileRoute("/anuncie")({
       { property: "og:description", content: "Cadastro gratuito, revisado pela nossa equipe antes da publicação." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/anuncie"),
     ],
+    links: [canonicalLink("/anuncie")],
   }),
   loader: () => getFilters(),
   component: AdvertisePage,

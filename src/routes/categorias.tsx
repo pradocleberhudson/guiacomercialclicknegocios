@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getFilters } from "@/lib/public.functions";
 import { CategoryCard } from "@/components/site/Cards";
 import { PageHero } from "@/components/site/Section";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/categorias")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Categorias de empresas e serviços — Click Negócios" },
@@ -15,7 +17,9 @@ export const Route = createFileRoute("/categorias")({
       { property: "og:description", content: "Encontre empresas por categoria e subcategoria na sua cidade." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/categorias"),
     ],
+    links: [canonicalLink("/categorias")],
   }),
   loader: () => getFilters(),
   component: CategoriesPage,

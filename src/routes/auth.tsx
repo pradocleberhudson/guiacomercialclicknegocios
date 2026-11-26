@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/site/Logo";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Entrar ou criar conta — Click Negócios" },

@@ -8,8 +8,10 @@ import { BannerSlot, PromotionCard } from "@/components/site/Cards";
 import { BusinessGrid } from "@/components/site/BusinessCard";
 import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { EmptyState, SectionHeader } from "@/components/site/Section";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/cidade/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => getCityPage({ data: { slug: params.slug } }),
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Cidade não encontrada — Click Negócios" }, { name: "robots", content: "noindex" }] };
@@ -24,7 +26,9 @@ export const Route = createFileRoute("/cidade/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ogUrl(`/cidade/${city.slug}`),
       ],
+      links: [canonicalLink(`/cidade/${city.slug}`)],
     };
   },
   component: CityPage,

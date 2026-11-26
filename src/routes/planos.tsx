@@ -5,8 +5,10 @@ import { getPlans } from "@/lib/public.functions";
 import { formatBRL } from "@/lib/format";
 import { PageHero } from "@/components/site/Section";
 import { cn } from "@/lib/utils";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/planos")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Planos para anunciantes — Click Negócios" },
@@ -15,7 +17,9 @@ export const Route = createFileRoute("/planos")({
       { property: "og:description", content: "Comece grátis e ganhe mais visibilidade na sua cidade." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/planos"),
     ],
+    links: [canonicalLink("/planos")],
   }),
   loader: () => getPlans(),
   component: PlansPage,

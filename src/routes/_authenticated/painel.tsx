@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/format";
 import { EmptyState } from "@/components/site/Section";
 
 export const Route = createFileRoute("/_authenticated/painel")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Painel do anunciante — Click Negócios" },

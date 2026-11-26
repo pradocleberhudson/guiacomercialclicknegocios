@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button";
 import { searchBusinesses } from "@/lib/public.functions";
 import { BusinessGrid } from "@/components/site/BusinessCard";
 import { EmptyState, PageHero } from "@/components/site/Section";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/destaques")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Empresas em destaque — Click Negócios" },
@@ -13,7 +15,9 @@ export const Route = createFileRoute("/destaques")({
       { property: "og:description", content: "Conheça os anunciantes em destaque nas cidades do guia." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/destaques"),
     ],
+    links: [canonicalLink("/destaques")],
   }),
   loader: () => searchBusinesses({ data: { patrocinados: true } }),
   component: FeaturedPage,

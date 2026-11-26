@@ -9,7 +9,10 @@
 - [ ] Painel do anunciante completo (versão básica pronta: lista, status, métricas; falta edição, fotos, horários, planos)
 - [ ] Painel administrativo completo (versão básica pronta: indicadores, aprovação; faltam módulos de cidades, categorias, planos, banners etc.)
 - [ ] Planos + estrutura Mercado Pago (aguarda credenciais)
-- [ ] Mapa (Google Maps), SEO, sitemap, robots
+- [x] Mapa (Google Maps), SEO, sitemap, robots
 - [x] Privacidade, termos
 - [x] Contato do portal: WhatsApp (11) 92010-8262 no rodapé e Anuncie
 - [x] Trocar logotipo pelo arquivo enviado (site + ícone da aba)
+- [x] Checklist de indexação: mapa do site, robots, endereço oficial por página, identificação do portal, textos das imagens, imagens mais leves
+- [ ] Enviar o mapa do site no Google Search Console (depende de conectar a conta Google e publicar)
+- [ ] Redes sociais do portal e responsável na página "Sobre" (aguarda resposta)

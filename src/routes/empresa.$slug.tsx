@@ -35,8 +35,10 @@ import { trackBusiness } from "@/lib/track";
 import { BusinessGrid } from "@/components/site/BusinessCard";
 import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { EmptyState, SectionHeader } from "@/components/site/Section";
+import { absoluteUrl, canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/empresa/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => getBusinessPage({ data: { slug: params.slug } }),
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Empresa não encontrada — Click Negócios" }, { name: "robots", content: "noindex" }] };
@@ -52,6 +54,7 @@ export const Route = createFileRoute("/empresa/$slug")({
       { property: "og:description", content: description },
       { property: "og:type", content: "business.business" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl(`/empresa/${b.slug}`),
     ];
     const absImage = [b.cover_url, b.logo_url].find((u) => u?.startsWith("https://"));
     if (absImage) {
@@ -62,6 +65,7 @@ export const Route = createFileRoute("/empresa/$slug")({
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       name: b.name,
+      url: absoluteUrl(`/empresa/${b.slug}`),
       description: b.description ?? b.short_description ?? undefined,
       telephone: b.phone ?? b.whatsapp ?? undefined,
       address: {
@@ -75,7 +79,7 @@ export const Route = createFileRoute("/empresa/$slug")({
       ...(b.latitude && b.longitude ? { geo: { "@type": "GeoCoordinates", latitude: b.latitude, longitude: b.longitude } } : {}),
       sameAs: [instagramUrl(b.instagram), facebookUrl(b.facebook), b.website].filter(Boolean),
     };
-    return { meta, scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }] };
+    return { meta, links: [canonicalLink(`/empresa/${b.slug}`)], scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }] };
   },
   component: BusinessPage,
   errorComponent: () => <div className="container-page py-20 text-center">Não foi possível carregar esta empresa.</div>,
@@ -189,7 +193,7 @@ function BusinessPage() {
                       className={`size-20 shrink-0 overflow-hidden rounded-xl border-2 ${i === active ? "border-highlight" : "border-transparent"}`}
                       aria-label={`Ver foto ${i + 1}`}
                     >
-                      <img src={url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                      <img src={url} alt={`Foto ${i + 1} de ${b.name}`} className="h-full w-full object-cover" loading="lazy" />
                     </button>
                   ))}
                 </div>

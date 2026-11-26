@@ -7,6 +7,7 @@ import { SearchBar, fieldClass } from "@/components/site/SearchBar";
 import { BusinessGrid } from "@/components/site/BusinessCard";
 import { EmptyState } from "@/components/site/Section";
 import { cn } from "@/lib/utils";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 const SORTS: Array<{ value: SortMode; label: string }> = [
   { value: "relevancia", label: "Relevância" },
@@ -19,6 +20,7 @@ function str(v: unknown, max = 80): string | undefined {
 }
 
 export const Route = createFileRoute("/busca")({
+  staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>): SearchInput => {
     const out: SearchInput = {};
     const q = str(s["q"]);
@@ -54,7 +56,11 @@ export const Route = createFileRoute("/busca")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ogUrl("/busca"),
+        // Filtered result lists are not standalone pages: keep them out of the index.
+        { name: "robots", content: "noindex, follow" },
       ],
+      links: [canonicalLink("/busca")],
     };
   },
   component: SearchPage,

@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Section";
 import { Prose } from "@/components/site/Prose";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacidade")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Política de privacidade — Click Negócios" },
@@ -11,7 +13,9 @@ export const Route = createFileRoute("/privacidade")({
       { property: "og:description", content: "Saiba como tratamos seus dados conforme a LGPD." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ogUrl("/privacidade"),
     ],
+    links: [canonicalLink("/privacidade")],
   }),
   component: PrivacyPage,
 });

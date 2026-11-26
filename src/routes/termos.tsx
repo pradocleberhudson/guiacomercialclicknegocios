@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Section";
 import { Prose } from "@/components/site/Prose";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/termos")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Termos de uso — Click Negócios" },
@@ -11,7 +13,9 @@ export const Route = createFileRoute("/termos")({
       { property: "og:description", content: "Condições para usar o guia e anunciar sua empresa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ogUrl("/termos"),
     ],
+    links: [canonicalLink("/termos")],
   }),
   component: TermsPage,
 });

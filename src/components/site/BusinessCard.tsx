@@ -35,7 +35,7 @@ export function BusinessCard({ business: b }: { business: BusinessCardData }) {
         {b.logo_url && b.cover_url && (
           <img
             src={b.logo_url}
-            alt=""
+            alt={`Logotipo de ${b.name}`}
             loading="lazy"
             className="absolute -bottom-6 left-4 size-14 rounded-xl border-4 border-card bg-card object-cover shadow-card"
           />

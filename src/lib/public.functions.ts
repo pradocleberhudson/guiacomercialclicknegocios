@@ -138,18 +138,19 @@ export const getPortalSettings = createServerFn({ method: "GET" }).handler(async
 
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const sb = createPublicClient();
-  const [cities, categories, bizRes, promotions, banners] = await Promise.all([
+  const [cities, categories, bizRes, promotions, banners, settingsRes] = await Promise.all([
     loadCities(sb),
     loadCategories(sb),
     sb.from("businesses").select(BUSINESS_CARD_SELECT).eq("status", "approved").limit(300),
     loadPromotions(sb),
     loadBanners(sb, "home"),
+    sb.from("portal_settings").select("contact_whatsapp, contact_email, instagram, facebook").eq("id", 1).maybeSingle(),
   ]);
   const all = (bizRes.data ?? []) as unknown as BusinessCardData[];
   const featured = rankBusinesses(all.filter((b) => isSponsored(b)), "relevancia").slice(0, 8);
   const popular = rankBusinesses(all, "popularidade").slice(0, 4);
   const newest = rankBusinesses(all, "recentes").slice(0, 4);
-  return { cities, categories, featured, popular, newest, promotions, banners, total: all.length };
+  return { cities, categories, featured, popular, newest, promotions, banners, total: all.length, portal: settingsRes.data ?? null };
 });
 
 export const getFilters = createServerFn({ method: "GET" }).handler(async () => {
@@ -278,14 +279,4 @@ export const getPlans = createServerFn({ method: "GET" }).handler(async () => {
     .eq("active", true)
     .order("sort_order");
   return data ?? [];
-});
-
-export const getSitemapEntries = createServerFn({ method: "GET" }).handler(async () => {
-  const sb = createPublicClient();
-  const [cities, categories, biz] = await Promise.all([
-    sb.from("cities").select("slug").eq("active", true),
-    sb.from("categories").select("slug").eq("active", true),
-    sb.from("businesses").select("slug, updated_at").eq("status", "approved").limit(5000),
-  ]);
-  return { cities: cities.data ?? [], categories: categories.data ?? [], businesses: biz.data ?? [] };
 });

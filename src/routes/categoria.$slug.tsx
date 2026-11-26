@@ -6,8 +6,10 @@ import { BannerSlot } from "@/components/site/Cards";
 import { BusinessGrid } from "@/components/site/BusinessCard";
 import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { EmptyState, SectionHeader } from "@/components/site/Section";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/categoria/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => getCategoryPage({ data: { slug: params.slug } }),
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Categoria não encontrada — Click Negócios" }, { name: "robots", content: "noindex" }] };
@@ -21,7 +23,9 @@ export const Route = createFileRoute("/categoria/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ogUrl(`/categoria/${category.slug}`),
       ],
+      links: [canonicalLink(`/categoria/${category.slug}`)],
     };
   },
   component: CategoryPage,

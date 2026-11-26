@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/Section";
 import { Prose } from "@/components/site/Prose";
+import { canonicalLink, ogUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/sobre")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Sobre o Click Negócios — Guia comercial regional" },
@@ -12,7 +14,9 @@ export const Route = createFileRoute("/sobre")({
       { property: "og:description", content: "O guia comercial que conecta você aos melhores negócios da nossa região." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrl("/sobre"),
     ],
+    links: [canonicalLink("/sobre")],
   }),
   component: AboutPage,
 });
