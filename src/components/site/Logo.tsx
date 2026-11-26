@@ -7,7 +7,7 @@ export function Logo({ onDark = false, className }: { onDark?: boolean; classNam
     <img
       src={logoHorizontal.url}
       alt="Click Negócios"
-      width={1013}
+      width={947}
       height={216}
       className={cn("h-10 w-auto sm:h-11", className)}
     />
