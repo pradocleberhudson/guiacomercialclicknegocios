@@ -96,9 +96,10 @@
 
   --highlight: oklch(0.79 0.16 72); /* #F5A623 orange */
   --highlight-foreground: oklch(0.25 0.06 255);
+  --highlight-text: oklch(0.5 0.12 62);
   --highlight-soft: oklch(0.96 0.05 80);
 
-  --whatsapp: oklch(0.62 0.16 150);
+  --whatsapp: oklch(0.5 0.14 150);
   --whatsapp-foreground: oklch(0.99 0 0);
   --success: oklch(0.58 0.14 155);
   --success-soft: oklch(0.95 0.04 155);
@@ -185,7 +186,13 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--highlight);
+  /* Dark orange on light surfaces for readable contrast; dark surfaces switch back to the bright brand orange. */
+  color: var(--eyebrow-color, var(--highlight-text));
+}
+
+.bg-primary,
+.bg-ink {
+  --eyebrow-color: var(--highlight);
 }
 
 @utility pin-pattern {

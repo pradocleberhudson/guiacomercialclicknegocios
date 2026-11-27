@@ -38,3 +38,4 @@ use the editor.
 - Uploaded media go to the private `business-media` bucket (public buckets are blocked in this workspace); store long-lived signed URLs.
 - Logo artwork comes from the user's file as a CDN asset (`src/assets/click-negocios-logo-horizontal.png.asset.json`); favicon is `public/favicon.png`.
 - Canonical/og:url come from `src/lib/seo.ts` (single public origin); every route declares `staticData.sitemap` and `/sitemap.xml` is built from the router plus live cities, categories and non-example approved businesses. Why: no hand-kept URL lists.
+- Visitor consent goes only through `src/lib/consent.ts` (`canTrack`/`saveChoices`); the Consent Mode defaults in `src/lib/consent-defaults.ts` stay the first head script. Why: one stored answer per purpose, read by Lovable analytics.

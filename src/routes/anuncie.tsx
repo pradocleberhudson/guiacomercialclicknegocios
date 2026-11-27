@@ -53,6 +53,11 @@ function AdvertisePage() {
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
+    // Honeypot: real visitors never see or fill this field; automated submissions get a fake success.
+    if (f["company_site"]) {
+      setDone("email");
+      return;
+    }
     const next: Errors = {};
     const biz = businessFormSchema.safeParse({ subcategory_id: "", ...f });
     if (!biz.success) for (const i of biz.error.issues) next[String(i.path[0])] = i.message;
@@ -238,6 +243,11 @@ function AdvertisePage() {
               </Field>
             </div>
           </fieldset>
+
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="company_site">Não preencha este campo</label>
+            <input id="company_site" name="company_site" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
 
           <div className="space-y-3">
             <label className="flex items-start gap-2 text-sm">

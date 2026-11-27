@@ -71,6 +71,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       ogUrl("/"),
+      { property: "og:image", content: absoluteUrl("/images/previa-click-negocios.jpg") },
+      { name: "twitter:image", content: absoluteUrl("/images/previa-click-negocios.jpg") },
     ],
     links: [canonicalLink("/")],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(siteJsonLd(loaderData?.portal ?? null)) }],

@@ -15,7 +15,7 @@ export function BusinessCard({ business: b }: { business: BusinessCardData }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-shadow hover:shadow-lift">
-      <Link to="/empresa/$slug" params={{ slug: b.slug }} className="relative block aspect-[16/10] overflow-hidden bg-secondary">
+      <Link to="/empresa/$slug" params={{ slug: b.slug }} aria-label={`Ver ${b.name}`} className="relative block aspect-[16/10] overflow-hidden bg-secondary">
         {image ? (
           <img
             src={image}

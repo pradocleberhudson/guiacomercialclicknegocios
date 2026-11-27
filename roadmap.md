@@ -16,3 +16,5 @@
 - [x] Checklist de indexação: mapa do site, robots, endereço oficial por página, identificação do portal, textos das imagens, imagens mais leves
 - [ ] Enviar o mapa do site no Google Search Console (depende de conectar a conta Google e publicar)
 - [ ] Redes sociais do portal e responsável na página "Sobre" (aguarda resposta)
+- [x] Checklist de lançamento (20 itens): aviso de cookies, prévia social, contraste, proteção contra spam, política de privacidade atualizada; demais itens conferidos
+- [ ] Publicar o site para as mudanças chegarem ao endereço público (ação do usuário)

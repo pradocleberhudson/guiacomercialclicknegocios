@@ -17,6 +17,8 @@ import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieBanner } from "@/components/site/CookieBanner";
+import { CONSENT_DEFAULTS_SCRIPT } from "@/lib/consent-defaults";
 
 function NotFoundComponent() {
   return (
@@ -107,7 +109,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -152,6 +156,7 @@ function RootComponent() {
           </main>
           <Footer />
         </div>
+        <CookieBanner />
         <Toaster richColors position="top-center" />
       </AuthProvider>
     </QueryClientProvider>

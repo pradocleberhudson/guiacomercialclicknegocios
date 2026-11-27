@@ -4,6 +4,7 @@ import { Mail, MessageCircle } from "lucide-react";
 import { getFilters, getPortalSettings } from "@/lib/public.functions";
 import { formatPhone, whatsappLink } from "@/lib/format";
 import { Logo } from "./Logo";
+import { openCookieSettings } from "./CookieBanner";
 
 export const DEFAULT_WHATSAPP = "11920108262";
 
@@ -65,6 +66,9 @@ export function Footer() {
           <Link to="/busca" search={{}} className="hover:text-highlight">Buscar empresas</Link>
           <Link to="/privacidade" className="hover:text-highlight">Política de privacidade</Link>
           <Link to="/termos" className="hover:text-highlight">Termos de uso</Link>
+          <button type="button" onClick={openCookieSettings} className="text-left hover:text-highlight">
+            Configurações de cookies
+          </button>
         </FooterCol>
       </div>
       <div className="border-t border-ink-foreground/10">
