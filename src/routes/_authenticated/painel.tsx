@@ -1,19 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { Eye, MessageCircle, Plus, Store } from "lucide-react";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { Eye, MessageCircle, Plus, Store, Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/use-auth";
+import { getMyBusinesses } from "@/lib/advertiser.functions";
 import { formatDate } from "@/lib/format";
 import { EmptyState } from "@/components/site/Section";
 
+const myBusinessesOptions = queryOptions({ queryKey: ["my-businesses"], queryFn: () => getMyBusinesses() });
+
 export const Route = createFileRoute("/_authenticated/painel")({
   staticData: { sitemap: false },
+  loader: ({ context }) => context.queryClient.fetchQuery(myBusinessesOptions),
   head: () => ({
     meta: [
       { title: "Painel do anunciante — Click Negócios" },
       { name: "description", content: "Acompanhe sua empresa no Click Negócios." },
+      { property: "og:title", content: "Painel do anunciante — Click Negócios" },
+      { property: "og:description", content: "Gerencie suas empresas, fotos, horários, ofertas e contatos no Click Negócios." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -28,20 +34,7 @@ const STATUS: Record<string, { label: string; variant: "warning" | "success" | "
 };
 
 function AdvertiserPanel() {
-  const { user } = useAuth();
-  const { data, isLoading } = useQuery({
-    queryKey: ["my-businesses", user?.id],
-    enabled: Boolean(user),
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("businesses")
-        .select("id, slug, name, status, view_count, whatsapp_clicks, plan_expires_at, created_at, city:cities(name), plan:plans(name)")
-        .eq("owner_id", user!.id)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
-    },
-  });
+  const { data } = useSuspenseQuery(myBusinessesOptions);
 
   return (
     <section className="container-page py-12">
@@ -54,7 +47,6 @@ function AdvertiserPanel() {
       </div>
 
       <div className="mt-8 grid gap-4">
-        {isLoading && <p className="text-muted-foreground">Carregando...</p>}
         {data && data.length === 0 && (
           <EmptyState title="Você ainda não cadastrou nenhuma empresa" description="O cadastro é gratuito e leva poucos minutos.">
             <Button asChild variant="cta"><Link to="/anuncie">Cadastrar agora</Link></Button>
@@ -83,9 +75,12 @@ function AdvertiserPanel() {
                   </div>
                 </div>
               </div>
+              <div className="flex flex-wrap gap-2">
+                <Button asChild variant="cta"><Link to="/painel-empresa/$id" params={{ id: b.id }}><Pencil />Editar empresa</Link></Button>
               {b.status === "approved" && (
                 <Button asChild variant="outline"><Link to="/empresa/$slug" params={{ slug: b.slug }}>Ver página pública</Link></Button>
               )}
+              </div>
             </article>
           );
         })}

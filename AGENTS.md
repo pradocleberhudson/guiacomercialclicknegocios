@@ -39,3 +39,4 @@ use the editor.
 - Logo artwork comes from the user's file as a CDN asset (`src/assets/click-negocios-logo-horizontal.png.asset.json`); favicon is `public/favicon.png`.
 - Canonical/og:url come from `src/lib/seo.ts` (single public origin); every route declares `staticData.sitemap` and `/sitemap.xml` is built from the router plus live cities, categories and non-example approved businesses. Why: no hand-kept URL lists.
 - Visitor consent goes only through `src/lib/consent.ts` (`canTrack`/`saveChoices`); the Consent Mode defaults in `src/lib/consent-defaults.ts` stay the first head script. Why: one stored answer per purpose, read by Lovable analytics.
+- Advertiser reads and form saves use authenticated functions in `src/lib/advertiser.functions.ts`, explicitly scoped to owner_id; media and offer mutations use the browser client with existing owner RLS. Why: pending businesses remain readable only by their owner and commercial fields never enter the form projection.

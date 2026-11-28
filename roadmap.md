@@ -6,7 +6,7 @@
 - [x] Home, cidades, categorias, busca, página da empresa
 - [x] Login / cadastro / recuperação de senha
 - [x] /anuncie (cadastro de empresa pendente de aprovação)
-- [ ] Painel do anunciante completo (versão básica pronta: lista, status, métricas; falta edição, fotos, horários, planos)
+- [ ] Executar Fase 3: painel do anunciante com edição, fotos, horários, ofertas e contatos; contratação aguarda Mercado Pago
 - [ ] Painel administrativo completo (versão básica pronta: indicadores, aprovação; faltam módulos de cidades, categorias, planos, banners etc.)
 - [ ] Planos + estrutura Mercado Pago (aguarda credenciais)
 - [x] Mapa (Google Maps), SEO, sitemap, robots

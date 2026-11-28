@@ -28,6 +28,7 @@ import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 import { Route as CidadeSlugRouteImport } from './routes/cidade.$slug'
 import { Route as EmpresaSlugRouteImport } from './routes/empresa.$slug'
+import { Route as AuthenticatedPainelEmpresaIdRouteImport } from './routes/_authenticated/painel-empresa.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -123,6 +124,12 @@ const EmpresaSlugRoute = EmpresaSlugRouteImport.update({
   path: '/empresa/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPainelEmpresaIdRoute =
+  AuthenticatedPainelEmpresaIdRouteImport.update({
+    id: '/painel-empresa/$id',
+    path: '/painel-empresa/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/categoria/$slug': typeof CategoriaSlugRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/empresa/$slug': typeof EmpresaSlugRoute
+  '/painel-empresa/$id': typeof AuthenticatedPainelEmpresaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -163,6 +171,7 @@ export interface FileRoutesByTo {
   '/categoria/$slug': typeof CategoriaSlugRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/empresa/$slug': typeof EmpresaSlugRoute
+  '/painel-empresa/$id': typeof AuthenticatedPainelEmpresaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -185,6 +194,7 @@ export interface FileRoutesById {
   '/categoria/$slug': typeof CategoriaSlugRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/empresa/$slug': typeof EmpresaSlugRoute
+  '/_authenticated/painel-empresa/$id': typeof AuthenticatedPainelEmpresaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/categoria/$slug'
     | '/cidade/$slug'
     | '/empresa/$slug'
+    | '/painel-empresa/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/categoria/$slug'
     | '/cidade/$slug'
     | '/empresa/$slug'
+    | '/painel-empresa/$id'
   id:
     | '__root__'
     | '/'
@@ -248,6 +260,7 @@ export interface FileRouteTypes {
     | '/categoria/$slug'
     | '/cidade/$slug'
     | '/empresa/$slug'
+    | '/_authenticated/painel-empresa/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -405,17 +418,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmpresaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/painel-empresa/$id': {
+      id: '/_authenticated/painel-empresa/$id'
+      path: '/painel-empresa/$id'
+      fullPath: '/painel-empresa/$id'
+      preLoaderRoute: typeof AuthenticatedPainelEmpresaIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedPainelEmpresaIdRoute: typeof AuthenticatedPainelEmpresaIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedPainelEmpresaIdRoute: AuthenticatedPainelEmpresaIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
