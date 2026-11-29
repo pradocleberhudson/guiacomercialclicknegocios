@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -15,6 +16,7 @@ import { getFilters } from "@/lib/public.functions";
 import { advertiserSchema, promotionSchema } from "@/lib/advertiser-schema";
 import { WEEKDAYS, formatDate } from "@/lib/format";
 import { fieldClass } from "@/components/site/SearchBar";
+import { MediaPreview } from "./MediaPreview";
 
 type Props = { data: Awaited<ReturnType<typeof getMyBusiness>>; filters: Awaited<ReturnType<typeof getFilters>> };
 
@@ -26,12 +28,19 @@ export function BusinessEditor({ data, filters }: Props) {
   const { business: b, images, promotions, leads } = data;
   const { user } = useAuth();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const save = useServerFn(saveMyBusiness);
   const [busy, setBusy] = useState(false);
   const [category, setCategory] = useState(b.category_id ?? "");
   const [sub, setSub] = useState(b.subcategory_id ?? "");
   const hours = (b.hours ?? {}) as Record<string, string>;
-  const refresh = async () => { await router.invalidate(); };
+  const refresh = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["my-business", b.id] }),
+      queryClient.invalidateQueries({ queryKey: ["my-businesses"] }),
+    ]);
+    await router.invalidate();
+  };
   const run = async (fn: () => Promise<void>, message: string) => {
     setBusy(true);
     try { await fn(); await refresh(); toast.success(message); }
@@ -126,8 +135,8 @@ export function BusinessEditor({ data, filters }: Props) {
       </form>
     </TabsContent>
     <TabsContent value="fotos" className="mt-8 space-y-8">
-      <div className="grid gap-6 sm:grid-cols-2">{(["logo_url", "cover_url"] as const).map(kind => <div key={kind} className="space-y-3"><h2 className="text-lg font-bold">{kind === "logo_url" ? "Logotipo" : "Foto de capa"}</h2>{b[kind] && <img src={b[kind]} alt={kind === "logo_url" ? `Logotipo de ${b.name}` : `Capa de ${b.name}`} className="h-40 w-full rounded-lg bg-muted object-contain" />}<UploadField id={kind} busy={busy} onUpload={f => upload(f, kind)} />{b[kind] && <Button variant="outline" disabled={busy} onClick={() => void run(async () => { if (!user) throw new Error("Entre novamente."); const { error } = await supabase.from("businesses").update(kind === "logo_url" ? { logo_url: null } : { cover_url: null }).eq("id", b.id).eq("owner_id", user.id).select("id").single(); if (error) throw new Error("Não foi possível remover."); }, "Imagem removida.")}><X />Remover</Button>}</div>)}</div>
-      <div className="border-t border-border pt-6"><h2 className="mb-4 text-lg font-bold">Galeria</h2><UploadField id="gallery" busy={busy} onUpload={f => upload(f, "gallery")} /><div className="mt-5 grid gap-4 sm:grid-cols-3">{images.map((image, i) => <article key={image.id} className="overflow-hidden rounded-lg border border-border"><img src={image.url} alt={`Foto ${i + 1} de ${b.name}`} className="aspect-video w-full object-cover" /><div className="flex justify-between p-2"><div className="flex gap-1"><Button size="icon" variant="ghost" title="Mover antes" aria-label={`Mover foto ${i + 1} antes`} disabled={busy || i === 0} onClick={() => move(i, -1)}><ArrowUp /></Button><Button size="icon" variant="ghost" title="Mover depois" aria-label={`Mover foto ${i + 1} depois`} disabled={busy || i === images.length - 1} onClick={() => move(i, 1)}><ArrowDown /></Button></div><Button size="icon" variant="ghost" title="Excluir foto" aria-label={`Excluir foto ${i + 1}`} disabled={busy} onClick={() => deleteImage(image)}><Trash2 /></Button></div></article>)}</div></div>
+      <div className="grid gap-6 sm:grid-cols-2">{(["logo_url", "cover_url"] as const).map(kind => <div key={kind} className="space-y-3"><h2 className="text-lg font-bold">{kind === "logo_url" ? "Logotipo" : "Foto de capa"}</h2><MediaPreview key={b[kind]} url={b[kind]} alt={kind === "logo_url" ? `Logotipo de ${b.name}` : `Capa de ${b.name}`} contain={kind === "logo_url"} /><div className="flex flex-wrap gap-2"><UploadField id={kind} busy={busy} onUpload={f => upload(f, kind)} />{b[kind] && <Button variant="outline" disabled={busy} onClick={() => void run(async () => { if (!user) throw new Error("Entre novamente."); const { error } = await supabase.from("businesses").update(kind === "logo_url" ? { logo_url: null } : { cover_url: null }).eq("id", b.id).eq("owner_id", user.id).select("id").single(); if (error) throw new Error("Não foi possível remover."); }, "Imagem removida.")}><X />Remover</Button>}</div></div>)}</div>
+      <div className="border-t border-border pt-6"><h2 className="mb-4 text-lg font-bold">Galeria</h2><UploadField id="gallery" busy={busy} onUpload={f => upload(f, "gallery")} />{images.length === 0 && <p className="mt-5 text-sm text-muted-foreground">Nenhuma foto cadastrada.</p>}<div className="mt-5 grid gap-4 sm:grid-cols-3">{images.map((image, i) => <article key={image.id} className="overflow-hidden rounded-lg border border-border"><MediaPreview url={image.url} alt={`Foto ${i + 1} de ${b.name}`} /><div className="flex justify-between p-2"><div className="flex gap-1"><Button size="icon" variant="ghost" title="Mover antes" aria-label={`Mover foto ${i + 1} antes`} disabled={busy || i === 0} onClick={() => move(i, -1)}><ArrowUp /></Button><Button size="icon" variant="ghost" title="Mover depois" aria-label={`Mover foto ${i + 1} depois`} disabled={busy || i === images.length - 1} onClick={() => move(i, 1)}><ArrowDown /></Button></div><Button size="icon" variant="ghost" title="Excluir foto" aria-label={`Excluir foto ${i + 1}`} disabled={busy} onClick={() => deleteImage(image)}><Trash2 /></Button></div></article>)}</div></div>
     </TabsContent>
     <TabsContent value="ofertas" className="mt-8 space-y-8">
       <form onSubmit={addPromotion} className="grid gap-4 sm:grid-cols-2"><Field name="title" label="Título da oferta" value="" /><Field name="discount_label" label="Desconto ou condição" value="" /><div className="sm:col-span-2"><Field name="description" label="Descrição da oferta" value="" area /></div><div className="space-y-2"><Label htmlFor="ends_at">Válida até</Label><Input id="ends_at" name="ends_at" type="date" /></div><div className="flex items-end"><Button type="submit" variant="cta" disabled={busy}><Plus />Criar oferta</Button></div></form>
@@ -138,5 +147,7 @@ export function BusinessEditor({ data, filters }: Props) {
 }
 
 function UploadField({ id, busy, onUpload }: { id: string; busy: boolean; onUpload: (file: File | undefined) => void }) {
-  return <div className="space-y-2"><Label htmlFor={`upload_${id}`} className="flex items-center gap-2"><Upload className="size-4" />Enviar imagem</Label><Input id={`upload_${id}`} type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => { onUpload(e.target.files?.[0]); e.target.value = ""; }} /></div>;
+  const input = useRef<HTMLInputElement>(null);
+  const label = id === "gallery" ? "Adicionar foto" : id === "logo_url" ? "Enviar logotipo" : "Enviar capa";
+  return <><input ref={input} id={`upload_${id}`} aria-label={label} className="hidden" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => { onUpload(e.target.files?.[0]); e.target.value = ""; }} /><Button type="button" variant="outline" disabled={busy} onClick={() => input.current?.click()}><Upload />{label}</Button></>;
 }

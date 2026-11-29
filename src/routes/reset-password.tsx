@@ -14,6 +14,8 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: "Defina uma nova senha para sua conta." },
       { property: "og:title", content: "Nova senha — Click Negócios" },
       { property: "og:description", content: "Defina uma nova senha para sua conta." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

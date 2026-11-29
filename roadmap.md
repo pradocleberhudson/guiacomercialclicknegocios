@@ -6,7 +6,7 @@
 - [x] Home, cidades, categorias, busca, página da empresa
 - [x] Login / cadastro / recuperação de senha
 - [x] /anuncie (cadastro de empresa pendente de aprovação)
-- [ ] Executar Fase 3: painel do anunciante com edição, fotos, horários, ofertas e contatos; contratação aguarda Mercado Pago
+- [x] Fase 3: painel do anunciante com edição, fotos, horários, ofertas e contatos; envio, ordem, persistência e remoção de fotos conferidos no painel e na página pública, inclusive no celular
 - [ ] Painel administrativo completo (versão básica pronta: indicadores, aprovação; faltam módulos de cidades, categorias, planos, banners etc.)
 - [ ] Planos + estrutura Mercado Pago (aguarda credenciais)
 - [x] Mapa (Google Maps), SEO, sitemap, robots

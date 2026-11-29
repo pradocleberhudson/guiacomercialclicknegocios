@@ -17,6 +17,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
     meta: [
       { title: "Administração — Click Negócios" },
       { name: "description", content: "Painel administrativo do Click Negócios." },
+      { property: "og:title", content: "Administração — Click Negócios" },
+      { property: "og:description", content: "Gestão de empresas e aprovações no Click Negócios." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
