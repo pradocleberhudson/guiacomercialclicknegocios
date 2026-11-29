@@ -24,3 +24,24 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Hospedagem na Vercel
+
+Este aplicativo precisa de execução no servidor; não publique apenas a pasta de arquivos estáticos.
+O Nitro detecta a Vercel automaticamente. Use `npm run build` e mantenha a saída automática
+da Vercel (Build Output API), sem substituir por `dist`.
+
+O arquivo `.env` versionado contém somente a URL e a chave **publicável** do Lovable Cloud.
+Esses valores `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` são incorporados na
+compilação e usados como alternativa quando a hospedagem não fornece as variáveis do servidor.
+Nenhuma chave administrativa é necessária para ler o guia ou autenticar usuários.
+
+Para configurar explicitamente a hospedagem, em **Vercel → Project → Settings → Environment Variables**,
+copie do `.env` os valores correspondentes para `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
+`VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, em Production e Preview. Não coloque
+chaves privadas em variáveis `VITE_*` nem no repositório. Depois faça **Redeploy**.
+
+Para links de confirmação e recuperação de conta no domínio externo, adicione o endereço
+`https://guiacomercialclicknegocios.vercel.app/**` em **Lovable → More → Users → Auth settings → Advanced → Redirect URLs**.
+As páginas continuam usando o endereço publicado no Lovable como endereço oficial de indexação;
+a troca desse endereço é uma configuração separada.

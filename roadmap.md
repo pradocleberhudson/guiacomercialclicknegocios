@@ -1,5 +1,8 @@
 # Click Negócios — Roadmap
 
+- [x] Corrigir configuração pública ausente e endereço do logotipo para hospedagem externa; testes da alternativa de configuração
+- [ ] Validar a correção no endereço da Vercel (aguarda nova implantação pelo usuário)
+
 - [x] Design system (cores, fontes) + cabeçalho/rodapé
 - [x] Banco de dados: cidades, categorias, empresas, planos, banners, promoções, métricas, logs
 - [x] Admin: pradocleberhudson@gmail.com
