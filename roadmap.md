@@ -1,5 +1,7 @@
 # Click Negócios — Roadmap
 
+- [x] Adicionar imagens ilustrativas a Bragança Paulista, Socorro e Click Negócios Midia em Pinhalzinho
+
 - [x] Corrigir configuração pública ausente e endereço do logotipo para hospedagem externa; testes da alternativa de configuração
 - [ ] Validar a correção no endereço da Vercel (aguarda nova implantação pelo usuário)
 

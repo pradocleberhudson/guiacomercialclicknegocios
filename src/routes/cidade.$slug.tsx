@@ -26,6 +26,12 @@ export const Route = createFileRoute("/cidade/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(city.image_url?.startsWith("https://")
+          ? [
+              { property: "og:image", content: city.image_url },
+              { name: "twitter:image", content: city.image_url },
+            ]
+          : []),
         ogUrl(`/cidade/${city.slug}`),
       ],
       links: [canonicalLink(`/cidade/${city.slug}`)],
