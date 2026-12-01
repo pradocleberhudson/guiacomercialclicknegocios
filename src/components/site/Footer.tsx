@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Mail, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Mail, Youtube } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { getFilters, getPortalSettings } from "@/lib/public.functions";
-import { formatPhone, whatsappLink } from "@/lib/format";
 import { Logo } from "./Logo";
 import { openCookieSettings } from "./CookieBanner";
 
@@ -15,8 +15,6 @@ export function usePortalSettings() {
 export function Footer() {
   const { data: settings } = usePortalSettings();
   const { data: filters } = useQuery({ queryKey: ["filters"], queryFn: () => getFilters(), staleTime: 5 * 60_000 });
-  const wa = settings?.contact_whatsapp || DEFAULT_WHATSAPP;
-  const waHref = whatsappLink(wa, "Olá! Vim pelo site do Click Negócios.");
 
   return (
     <footer className="mt-24 bg-ink text-ink-foreground">
@@ -30,11 +28,30 @@ export function Footer() {
             {settings?.slogan ?? "Sua cidade. Seus negócios. Suas oportunidades."}
           </p>
           <div className="mt-6 space-y-2 text-sm">
-            {waHref && (
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-highlight">
-                <MessageCircle className="size-4" /> WhatsApp {formatPhone(wa)}
-              </a>
-            )}
+            <nav aria-label="Redes sociais" className="flex flex-wrap gap-3">
+              <Button asChild variant="onDark" size="icon">
+                <a href="https://www.facebook.com/clicknegociosmidia/" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Click Negócios" title="Facebook">
+                  <Facebook aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="onDark" size="icon">
+                <a href="https://www.instagram.com/clicknegociosmidia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Click Negócios" title="Instagram">
+                  <Instagram aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="onDark" size="icon">
+                <a href="https://www.youtube.com/@clicknegociosmidia-oficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Click Negócios" title="YouTube">
+                  <Youtube aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="onDark" size="icon">
+                <a href="https://www.tiktok.com/@clicknegociosmidia" target="_blank" rel="noopener noreferrer" aria-label="TikTok do Click Negócios" title="TikTok">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.6 2h-3.4v13.4a3.2 3.2 0 1 1-2.7-3.2V8.8a6.6 6.6 0 1 0 6.1 6.6V8.6a8.4 8.4 0 0 0 5 1.6V6.8A5 5 0 0 1 16.6 2Z" />
+                  </svg>
+                </a>
+              </Button>
+            </nav>
             {settings?.contact_email && (
               <a href={`mailto:${settings.contact_email}`} className="flex items-center gap-2 hover:text-highlight">
                 <Mail className="size-4" /> {settings.contact_email}
