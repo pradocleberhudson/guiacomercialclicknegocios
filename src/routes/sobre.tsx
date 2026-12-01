@@ -28,7 +28,7 @@ function AboutPage() {
       <Prose>
         <p>
           O Click Negócios é um guia comercial regional criado para aproximar moradores, visitantes e empresas de Pinhalzinho, Tuiuti,
-          Pedra Bela e Monte Alegre do Sul, no interior de São Paulo.
+          Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro, no interior de São Paulo.
         </p>
         <h2>Como funciona</h2>
         <ul>
