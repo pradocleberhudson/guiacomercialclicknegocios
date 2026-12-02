@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -34,16 +35,17 @@ export type Database = {
           action: string
           admin_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity: string
           entity_id: string | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity: string
           entity_id?: string | null
           id?: never
@@ -52,7 +54,7 @@ export type Database = {
           action?: string
           admin_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity?: string
           entity_id?: string | null
           id?: never
@@ -66,6 +68,7 @@ export type Database = {
           event_type: string
           id: number
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -107,6 +110,7 @@ export type Database = {
           subtitle: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           advertiser_name?: string | null
@@ -176,6 +180,7 @@ export type Database = {
           storage_path: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -215,7 +220,7 @@ export type Database = {
           email: string | null
           facebook: string | null
           google_maps_url: string | null
-          hours: Json
+          hours: NonNullable<Json>
           id: string
           instagram: string | null
           is_demo: boolean
@@ -238,6 +243,7 @@ export type Database = {
           whatsapp: string | null
           whatsapp_clicks: number
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           approved_at?: string | null
@@ -250,7 +256,7 @@ export type Database = {
           email?: string | null
           facebook?: string | null
           google_maps_url?: string | null
-          hours?: Json
+          hours?: NonNullable<Json>
           id?: string
           instagram?: string | null
           is_demo?: boolean
@@ -285,7 +291,7 @@ export type Database = {
           email?: string | null
           facebook?: string | null
           google_maps_url?: string | null
-          hours?: Json
+          hours?: NonNullable<Json>
           id?: string
           instagram?: string | null
           is_demo?: boolean
@@ -351,6 +357,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -388,6 +395,7 @@ export type Database = {
           sort_order: number
           state: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -426,6 +434,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           consent?: boolean
@@ -474,6 +483,7 @@ export type Database = {
           subscription_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           business_id: string
@@ -543,6 +553,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -584,8 +595,11 @@ export type Database = {
           instagram: string | null
           site_name: string
           slogan: string
+          tiktok: string | null
           updated_at: string
+          youtube: string | null
         }
+        ComputedFields: never
         Insert: {
           about?: string | null
           contact_email?: string | null
@@ -596,7 +610,9 @@ export type Database = {
           instagram?: string | null
           site_name?: string
           slogan?: string
+          tiktok?: string | null
           updated_at?: string
+          youtube?: string | null
         }
         Update: {
           about?: string | null
@@ -608,7 +624,9 @@ export type Database = {
           instagram?: string | null
           site_name?: string
           slogan?: string
+          tiktok?: string | null
           updated_at?: string
+          youtube?: string | null
         }
         Relationships: []
       }
@@ -622,6 +640,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -654,6 +673,7 @@ export type Database = {
           starts_at: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           business_id: string
@@ -696,6 +716,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_id: string
@@ -738,6 +759,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           canceled_at?: string | null
@@ -788,6 +810,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -807,6 +830,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_content_save: {
+        Args: { _entity: string; _id: string; _payload: Json }
+        Returns: string
+      }
+      admin_content_write: {
+        Args: {
+          _delete?: boolean
+          _entity: string
+          _id: string
+          _payload: Json
+        }
+        Returns: string
+      }
       business_name_taken: {
         Args: { _city_id: string; _name: string }
         Returns: boolean

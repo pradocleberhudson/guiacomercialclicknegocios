@@ -28,6 +28,7 @@ import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 import { Route as CidadeSlugRouteImport } from './routes/cidade.$slug'
 import { Route as EmpresaSlugRouteImport } from './routes/empresa.$slug'
+import { Route as AuthenticatedAdminGestaoResourceRouteImport } from './routes/_authenticated/admin-gestao.$resource'
 import { Route as AuthenticatedPainelEmpresaIdRouteImport } from './routes/_authenticated/painel-empresa.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -124,6 +125,12 @@ const EmpresaSlugRoute = EmpresaSlugRouteImport.update({
   path: '/empresa/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminGestaoResourceRoute =
+  AuthenticatedAdminGestaoResourceRouteImport.update({
+    id: '/admin-gestao/$resource',
+    path: '/admin-gestao/$resource',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPainelEmpresaIdRoute =
   AuthenticatedPainelEmpresaIdRouteImport.update({
     id: '/painel-empresa/$id',
@@ -150,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/categoria/$slug': typeof CategoriaSlugRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/empresa/$slug': typeof EmpresaSlugRoute
+  '/admin-gestao/$resource': typeof AuthenticatedAdminGestaoResourceRoute
   '/painel-empresa/$id': typeof AuthenticatedPainelEmpresaIdRoute
 }
 export interface FileRoutesByTo {
@@ -171,6 +179,7 @@ export interface FileRoutesByTo {
   '/categoria/$slug': typeof CategoriaSlugRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/empresa/$slug': typeof EmpresaSlugRoute
+  '/admin-gestao/$resource': typeof AuthenticatedAdminGestaoResourceRoute
   '/painel-empresa/$id': typeof AuthenticatedPainelEmpresaIdRoute
 }
 export interface FileRoutesById {
@@ -194,6 +203,7 @@ export interface FileRoutesById {
   '/categoria/$slug': typeof CategoriaSlugRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/empresa/$slug': typeof EmpresaSlugRoute
+  '/_authenticated/admin-gestao/$resource': typeof AuthenticatedAdminGestaoResourceRoute
   '/_authenticated/painel-empresa/$id': typeof AuthenticatedPainelEmpresaIdRoute
 }
 export interface FileRouteTypes {
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/categoria/$slug'
     | '/cidade/$slug'
     | '/empresa/$slug'
+    | '/admin-gestao/$resource'
     | '/painel-empresa/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/categoria/$slug'
     | '/cidade/$slug'
     | '/empresa/$slug'
+    | '/admin-gestao/$resource'
     | '/painel-empresa/$id'
   id:
     | '__root__'
@@ -260,6 +272,7 @@ export interface FileRouteTypes {
     | '/categoria/$slug'
     | '/cidade/$slug'
     | '/empresa/$slug'
+    | '/_authenticated/admin-gestao/$resource'
     | '/_authenticated/painel-empresa/$id'
   fileRoutesById: FileRoutesById
 }
@@ -418,6 +431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmpresaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin-gestao/$resource': {
+      id: '/_authenticated/admin-gestao/$resource'
+      path: '/admin-gestao/$resource'
+      fullPath: '/admin-gestao/$resource'
+      preLoaderRoute: typeof AuthenticatedAdminGestaoResourceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/painel-empresa/$id': {
       id: '/_authenticated/painel-empresa/$id'
       path: '/painel-empresa/$id'
@@ -431,12 +451,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedAdminGestaoResourceRoute: typeof AuthenticatedAdminGestaoResourceRoute
   AuthenticatedPainelEmpresaIdRoute: typeof AuthenticatedPainelEmpresaIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedAdminGestaoResourceRoute: AuthenticatedAdminGestaoResourceRoute,
   AuthenticatedPainelEmpresaIdRoute: AuthenticatedPainelEmpresaIdRoute,
 }
 

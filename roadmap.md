@@ -12,7 +12,7 @@
 - [x] Login / cadastro / recuperação de senha
 - [x] /anuncie (cadastro de empresa pendente de aprovação)
 - [x] Fase 3: painel do anunciante com edição, fotos, horários, ofertas e contatos; envio, ordem, persistência e remoção de fotos conferidos no painel e na página pública, inclusive no celular
-- [ ] Painel administrativo completo (versão básica pronta: indicadores, aprovação; faltam módulos de cidades, categorias, planos, banners etc.)
+- [ ] Concluir painel administrativo do PRD: cidades, categorias/subcategorias, planos, banners, promoções, contatos e configurações; validar acesso e salvamento
 - [ ] Planos + estrutura Mercado Pago (aguarda credenciais)
 - [x] Mapa (Google Maps), SEO, sitemap, robots
 - [x] Privacidade, termos

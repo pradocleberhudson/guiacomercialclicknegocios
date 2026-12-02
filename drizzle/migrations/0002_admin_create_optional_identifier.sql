@@ -1,0 +1,3 @@
+CREATE OR REPLACE FUNCTION public.admin_content_save(_entity text, _id text, _payload jsonb) RETURNS text LANGUAGE sql SECURITY INVOKER SET search_path=public AS $$ SELECT public.admin_content_write(_entity,NULLIF(_id,''),_payload,false) $$;
+REVOKE ALL ON FUNCTION public.admin_content_save(text,text,jsonb) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_content_save(text,text,jsonb) TO authenticated;
