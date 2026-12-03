@@ -130,7 +130,7 @@ export const getPortalSettings = createServerFn({ method: "GET" }).handler(async
   const sb = createPublicClient();
   const { data } = await sb
     .from("portal_settings")
-    .select("site_name, slogan, contact_whatsapp, contact_email, contact_phone, instagram, facebook, about")
+    .select("site_name, slogan, contact_whatsapp, contact_email, contact_phone, instagram, facebook, youtube, tiktok, about")
     .eq("id", 1)
     .maybeSingle();
   return data;

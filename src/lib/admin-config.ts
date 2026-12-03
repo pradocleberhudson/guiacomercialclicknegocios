@@ -1,5 +1,5 @@
 import type { AdminResource, EditableResource } from "./admin-schema";
-export type AdminRecord = Record<string, unknown> & { id: string | number };
+export type AdminRecord = Record<string, string | number | boolean | null | string[]> & { id: string | number };
 export type AdminField = { key: string; label: string; type?: "textarea" | "number" | "money" | "toggle" | "date" | "select" | "features"; options?: string; default?: string | boolean | number };
 const identity: AdminField[] = [{ key: "name", label: "Nome" }, { key: "slug", label: "Endereço da página" }];
 const ordered: AdminField[] = [{ key: "sort_order", label: "Ordem", type: "number", default: 0 }, { key: "active", label: "Ativo", type: "toggle", default: true }];

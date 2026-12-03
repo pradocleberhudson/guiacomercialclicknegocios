@@ -82,11 +82,7 @@ export function Header() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          ) : (
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/auth">Entrar / Criar conta</Link>
-            </Button>
-          )}
+          ) : null}
           <Button asChild variant="cta" size="sm">
             <Link to="/anuncie">Anuncie sua empresa</Link>
           </Button>
@@ -130,11 +126,7 @@ export function Header() {
                     Sair
                   </button>
                 </>
-              ) : (
-                <Link to="/auth" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-secondary">
-                  Entrar / Criar conta
-                </Link>
-              )}
+              ) : null}
               <Button asChild variant="cta" size="lg" className="mt-4">
                 <Link to="/anuncie" onClick={() => setOpen(false)}>
                   Anuncie sua empresa

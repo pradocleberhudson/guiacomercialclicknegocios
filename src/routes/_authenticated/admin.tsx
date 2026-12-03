@@ -6,6 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate } from "@/lib/format";
+import { AdminNav } from "@/components/admin/AdminNav";
+import { setAdminBusinessStatus } from "@/lib/admin.functions";
+import { useServerFn } from "@tanstack/react-start";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   staticData: { sitemap: false },
@@ -31,6 +34,7 @@ type Status = "pending" | "approved" | "suspended" | "rejected";
 
 function AdminPage() {
   const qc = useQueryClient();
+  const updateStatus = useServerFn(setAdminBusinessStatus);
   const { data } = useQuery({
     queryKey: ["admin-businesses"],
     queryFn: async () => {
@@ -44,15 +48,13 @@ function AdminPage() {
   });
 
   const setStatus = async (id: string, name: string, status: Status) => {
-    const { error } = await supabase.from("businesses").update({ status }).eq("id", id);
-    if (error) {
-      toast.error("Não foi possível atualizar.");
-      return;
+    try {
+      await updateStatus({ data: { id, status } });
+      await qc.invalidateQueries();
+      toast.success("Empresa atualizada.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível atualizar.");
     }
-    const { data: u } = await supabase.auth.getUser();
-    await supabase.from("admin_logs").insert({ admin_id: u.user?.id ?? null, action: `status:${status}`, entity: "business", entity_id: id, details: { name } });
-    toast.success("Empresa atualizada.");
-    qc.invalidateQueries({ queryKey: ["admin-businesses"] });
   };
 
   const list = data ?? [];
@@ -71,6 +73,7 @@ function AdminPage() {
     <section className="container-page py-12">
       <p className="eyebrow">Administração</p>
       <h1 className="mt-1 text-3xl font-extrabold">Visão geral</h1>
+      <AdminNav />
 
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {stats.map((s) => (

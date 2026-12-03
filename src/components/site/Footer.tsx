@@ -30,22 +30,22 @@ export function Footer() {
           <div className="mt-6 space-y-2 text-sm">
             <nav aria-label="Redes sociais" className="flex flex-wrap gap-3">
               <Button asChild variant="onDark" size="icon">
-                <a href="https://www.facebook.com/clicknegociosmidia/" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Click Negócios" title="Facebook">
+                <a href={settings?.facebook || "https://www.facebook.com/clicknegociosmidia/"} target="_blank" rel="noopener noreferrer" aria-label="Facebook do Click Negócios" title="Facebook">
                   <Facebook aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild variant="onDark" size="icon">
-                <a href="https://www.instagram.com/clicknegociosmidia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Click Negócios" title="Instagram">
+                <a href={settings?.instagram || "https://www.instagram.com/clicknegociosmidia/"} target="_blank" rel="noopener noreferrer" aria-label="Instagram do Click Negócios" title="Instagram">
                   <Instagram aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild variant="onDark" size="icon">
-                <a href="https://www.youtube.com/@clicknegociosmidia-oficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Click Negócios" title="YouTube">
+                <a href={settings?.youtube || "https://www.youtube.com/@clicknegociosmidia-oficial"} target="_blank" rel="noopener noreferrer" aria-label="YouTube do Click Negócios" title="YouTube">
                   <Youtube aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild variant="onDark" size="icon">
-                <a href="https://www.tiktok.com/@clicknegociosmidia" target="_blank" rel="noopener noreferrer" aria-label="TikTok do Click Negócios" title="TikTok">
+                <a href={settings?.tiktok || "https://www.tiktok.com/@clicknegociosmidia"} target="_blank" rel="noopener noreferrer" aria-label="TikTok do Click Negócios" title="TikTok">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M16.6 2h-3.4v13.4a3.2 3.2 0 1 1-2.7-3.2V8.8a6.6 6.6 0 1 0 6.1 6.6V8.6a8.4 8.4 0 0 0 5 1.6V6.8A5 5 0 0 1 16.6 2Z" />
                   </svg>

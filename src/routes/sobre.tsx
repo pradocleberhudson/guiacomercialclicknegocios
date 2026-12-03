@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/Section";
 import { Prose } from "@/components/site/Prose";
 import { canonicalLink, ogUrl } from "@/lib/seo";
+import { getPortalSettings } from "@/lib/public.functions";
 
 export const Route = createFileRoute("/sobre")({
   staticData: { sitemap: true },
@@ -18,18 +19,20 @@ export const Route = createFileRoute("/sobre")({
     ],
     links: [canonicalLink("/sobre")],
   }),
+  loader: () => getPortalSettings(),
   component: AboutPage,
 });
 
 function AboutPage() {
+  const settings = Route.useLoaderData();
   return (
     <>
       <PageHero eyebrow="Institucional" title="Sobre o Click Negócios" description="Sua cidade. Seus negócios. Suas oportunidades." />
       <Prose>
-        <p>
+        {settings?.about ? <p className="whitespace-pre-line">{settings.about}</p> : <p>
           O Click Negócios é um guia comercial regional criado para aproximar moradores, visitantes e empresas de Pinhalzinho, Tuiuti,
           Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro, no interior de São Paulo.
-        </p>
+        </p>}
         <h2>Como funciona</h2>
         <ul>
           <li>Qualquer empresa pode solicitar o cadastro gratuito.</li>

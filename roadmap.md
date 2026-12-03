@@ -12,7 +12,7 @@
 - [x] Login / cadastro / recuperação de senha
 - [x] /anuncie (cadastro de empresa pendente de aprovação)
 - [x] Fase 3: painel do anunciante com edição, fotos, horários, ofertas e contatos; envio, ordem, persistência e remoção de fotos conferidos no painel e na página pública, inclusive no celular
-- [ ] Concluir painel administrativo do PRD: cidades, categorias/subcategorias, planos, banners, promoções, contatos e configurações; validar acesso e salvamento
+- [x] Painel administrativo do PRD: cidades, categorias/subcategorias, planos, banners, promoções, contatos e configurações; acesso, salvamento, persistência e histórico conferidos
 - [ ] Planos + estrutura Mercado Pago (aguarda credenciais)
 - [x] Mapa (Google Maps), SEO, sitemap, robots
 - [x] Privacidade, termos
@@ -24,3 +24,5 @@
 - [x] Checklist de lançamento (20 itens): aviso de cookies, prévia social, contraste, proteção contra spam, política de privacidade atualizada; demais itens conferidos
 - [ ] Publicar o site para as mudanças chegarem ao endereço público (ação do usuário)
 - [ ] Documentos do projeto: PRD, TRD, Fluxo, Design, Back-end, Plano
+
+- [x] Retirar “Entrar / Criar conta” do cabeçalho e menu móvel; cadastro de anunciante preservado
