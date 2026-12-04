@@ -9,7 +9,7 @@ export const Route = createFileRoute("/cidades")({
   head: () => ({
     meta: [
       { title: "Cidades atendidas — Click Negócios" },
-      { name: "description", content: "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro (SP)." },
+      { name: "description", content: "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra (SP)." },
       { property: "og:title", content: "Cidades atendidas pelo Click Negócios" },
       { property: "og:description", content: "Escolha sua cidade e encontre empresas, serviços e turismo locais." },
       { property: "og:type", content: "website" },

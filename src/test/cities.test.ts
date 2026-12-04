@@ -6,6 +6,8 @@ describe("New cities available to the public guide", () => {
   const cases = [
     { slug: "braganca-paulista", name: "Bragança Paulista" },
     { slug: "socorro", name: "Socorro" },
+    { slug: "amparo", name: "Amparo" },
+    { slug: "serra-negra", name: "Serra Negra" },
   ];
 
   for (const city of cases) {

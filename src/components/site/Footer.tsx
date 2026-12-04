@@ -22,7 +22,7 @@ export function Footer() {
         <div>
           <Logo onDark />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-foreground/75">
-            O guia comercial que conecta moradores, visitantes e empresas de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro.
+            O guia comercial que conecta moradores, visitantes e empresas de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra.
           </p>
           <p className="mt-4 font-display text-sm font-semibold text-highlight">
             {settings?.slogan ?? "Sua cidade. Seus negócios. Suas oportunidades."}

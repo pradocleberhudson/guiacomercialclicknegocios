@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Click Negócios — Guia comercial regional" },
       {
         name: "description",
-        content: "Encontre empresas, produtos e serviços em Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro.",
+        content: "Encontre empresas, produtos e serviços em Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra.",
       },
       { name: "author", content: "Click Negócios" },
       { property: "og:site_name", content: "Click Negócios" },

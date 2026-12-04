@@ -14,7 +14,7 @@ export const Route = createFileRoute("/categoria/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Categoria não encontrada — Click Negócios" }, { name: "robots", content: "noindex" }] };
     const { category } = loaderData;
-    const description = `${category.name} em Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro (SP). ${category.description ?? ""}`.trim();
+    const description = `${category.name} em Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra (SP). ${category.description ?? ""}`.trim();
     return {
       meta: [
         { title: `${category.name} na região — Click Negócios` },

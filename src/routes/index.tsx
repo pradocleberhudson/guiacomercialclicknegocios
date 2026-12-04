@@ -26,8 +26,8 @@ function siteJsonLd(portal: PortalContact | null) {
         url: absoluteUrl("/"),
         logo: absoluteUrl(logoAsset.url),
         slogan: "Sua cidade. Seus negócios. Suas oportunidades.",
-        description: "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro (SP).",
-        areaServed: ["Pinhalzinho", "Tuiuti", "Pedra Bela", "Monte Alegre do Sul", "Bragança Paulista", "Socorro"].map((name) => ({ "@type": "City", name })),
+        description: "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra (SP).",
+        areaServed: ["Pinhalzinho", "Tuiuti", "Pedra Bela", "Monte Alegre do Sul", "Bragança Paulista", "Socorro", "Amparo", "Serra Negra"].map((name) => ({ "@type": "City", name })),
         ...(phone || portal?.contact_email
           ? {
               contactPoint: {
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro (SP). Encontre restaurantes, pousadas, serviços, saúde e comércio local.",
+          "Guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra (SP). Encontre restaurantes, pousadas, serviços, saúde e comércio local.",
       },
       { property: "og:title", content: "Click Negócios — Sua cidade. Seus negócios. Suas oportunidades." },
       {

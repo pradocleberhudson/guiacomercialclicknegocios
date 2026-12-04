@@ -22,7 +22,7 @@ export const Route = createFileRoute("/anuncie")({
   head: () => ({
     meta: [
       { title: "Cadastre sua empresa grátis — Click Negócios" },
-      { name: "description", content: "Cadastre sua empresa gratuitamente no guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista e Socorro." },
+      { name: "description", content: "Cadastre sua empresa gratuitamente no guia comercial de Pinhalzinho, Tuiuti, Pedra Bela, Monte Alegre do Sul, Bragança Paulista, Socorro, Amparo e Serra Negra." },
       { property: "og:title", content: "Anuncie sua empresa no Click Negócios" },
       { property: "og:description", content: "Cadastro gratuito, revisado pela nossa equipe antes da publicação." },
       { property: "og:type", content: "website" },
