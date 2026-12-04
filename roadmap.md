@@ -1,5 +1,6 @@
 # Click Negócios — Roadmap
 
+- [ ] Inserir Amparo e Serra Negra com descrições e imagens ilustrativas
 - [x] Adicionar imagens ilustrativas a Bragança Paulista, Socorro e Click Negócios Midia em Pinhalzinho
 
 - [x] Corrigir configuração pública ausente e endereço do logotipo para hospedagem externa; testes da alternativa de configuração
