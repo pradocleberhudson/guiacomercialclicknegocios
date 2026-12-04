@@ -1,5 +1,6 @@
 # Click Negócios — Roadmap
 
+- [ ] Busca inteligente com IA: descrever produto/serviço e recomendar empresas aprovadas reais das cidades do guia
 - [x] Inserir Amparo e Serra Negra com descrições e imagens ilustrativas; páginas, cartões, cadastro e mapa do site conferidos
 - [x] Adicionar imagens ilustrativas a Bragança Paulista, Socorro e Click Negócios Midia em Pinhalzinho
 
